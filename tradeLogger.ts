@@ -51,6 +51,14 @@ export type SpyEvent =
       exitPrice: number; // weighted average across fills
       realizedPnl: number;
       pctReturn: number;
+      /** Lowest and highest mid the monitor loop saw while holding (sampled
+       * every SPY_POLL_MS, including the sample that triggered the exit; the
+       * exit's own order chase is not covered). Data only, for testing stop
+       * levels. `rangeSince` is when sampling began: well after the entry
+       * means the session resumed mid-trade and the range is partial. */
+      lowMid?: number;
+      highMid?: number;
+      rangeSince?: string;
     }
   | {
       event: "resumed";

@@ -186,3 +186,6 @@ escalating-discount cost before the first order and skips
 - **2026-12-03: stop-loss tightened from 50% to 35%** (`SPY_STOP_LOSS_PCT`),
   paper and live, user's call. Profit-lock unchanged (arm +50%, 15% trail).
   Not backtested.
+- **2026-12-04: `exit_filled` now records `lowMid`/`highMid`/`rangeSince`**
+  (mid extremes seen by the monitor loop), data only, so stop levels can be
+  tested on our own trades.

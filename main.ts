@@ -528,7 +528,8 @@ async function exitPosition(
   slotId: string,
   today: string,
   reason: "stop_loss" | "profit_lock" | "eod",
-  giveUpAtMin: number
+  giveUpAtMin: number,
+  range: MidRange
 ): Promise<boolean> {
   let proceeds = 0;
   let sold = 0;
@@ -643,6 +644,7 @@ async function exitPosition(
     exitPrice,
     realizedPnl,
     pctReturn: round2(((exitPrice - held.costPrice) / held.costPrice) * 100),
+    ...range,
   });
   await updateSlotState(today, slotId, { exitPrice, exitReason: reason, realizedPnl });
   return true;
@@ -651,6 +653,14 @@ async function exitPosition(
 // ---------------------------------------------------------------------------
 // Session
 // ---------------------------------------------------------------------------
+
+/** Observed mid-price extremes while holding — logged on exit, never used
+ * for any trading decision. */
+interface MidRange {
+  lowMid?: number;
+  highMid?: number;
+  rangeSince: string;
+}
 
 async function monitor(client: WebullClient, accountId: string, held: HeldCall, slotId: string, today: string): Promise<boolean> {
   const closeMin = marketCloseMinutes();
@@ -665,14 +675,19 @@ async function monitor(client: WebullClient, accountId: string, held: HeldCall, 
   let lastReconcile = Date.now();
   let peakMid = held.costPrice; // highest mid seen since entry; only ever rises
   let armed = false;
+  const range: MidRange = { rangeSince: new Date().toISOString() };
   for (;;) {
     if (nyMinutesOf(new Date()) >= exitMin) {
-      return exitPosition(client, accountId, held, slotId, today, "eod", closeMin - 1);
+      return exitPosition(client, accountId, held, slotId, today, "eod", closeMin - 1, range);
     }
     const q = await quote(client, held.optionSymbol);
+    if (q) {
+      range.lowMid = Math.min(range.lowMid ?? q.mid, q.mid);
+      range.highMid = Math.max(range.highMid ?? q.mid, q.mid);
+    }
     if (q && q.mid <= stopPrice) {
       console.log(`[${slotId}] [monitor] STOP: mid ${q.mid} <= ${stopPrice}`);
-      return exitPosition(client, accountId, held, slotId, today, "stop_loss", closeMin - 1);
+      return exitPosition(client, accountId, held, slotId, today, "stop_loss", closeMin - 1, range);
     }
     if (q) {
       if (q.mid > peakMid) peakMid = q.mid;
@@ -684,7 +699,7 @@ async function monitor(client: WebullClient, accountId: string, held: HeldCall, 
         const trailStop = round2(peakMid * (1 - PROFIT_LOCK_TRAIL_PCT));
         if (q.mid <= trailStop) {
           console.log(`[${slotId}] [monitor] PROFIT-LOCK: mid ${q.mid} <= ${trailStop} (${(PROFIT_LOCK_TRAIL_PCT * 100).toFixed(0)}% off peak ${peakMid})`);
-          return exitPosition(client, accountId, held, slotId, today, "profit_lock", closeMin - 1);
+          return exitPosition(client, accountId, held, slotId, today, "profit_lock", closeMin - 1, range);
         }
       }
     }
