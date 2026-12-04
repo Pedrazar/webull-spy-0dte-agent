@@ -60,7 +60,7 @@ jobs:
           SPY_LOG_PREFIX: "live"
           SPY_CONTRACTS: "1"
           SPY_STRIKE_OFFSET: "1"
-          SPY_STOP_LOSS_PCT: "0.50"
+          SPY_STOP_LOSS_PCT: "0.35"
           # 2026-11-09: paper now also trades a 12:30pm ET slot (see
           # spy-0dte.yml) -- live stays morning-only for now, pinned
           # explicitly here rather than relying on main.ts's default.

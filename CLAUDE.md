@@ -25,8 +25,8 @@ order code.
   same-strike lots apart, see `findHeldCall()`), and a slot skips its entry
   if today's already-realized P&L (summed across closed slots) is at or
   below `-SPY_DAILY_RISK_LIMIT` (default $250, user's figure).
-- **Stop-loss**: client-side, exit if mid <= 50% of entry
-  (`SPY_STOP_LOSS_PCT`), polled every 15s.
+- **Stop-loss**: client-side, exit if mid <= 65% of entry (a 35% loss; was 50% until 2026-12-03)
+  (`SPY_STOP_LOSS_PCT=0.35`), polled every 15s.
 - **Profit-lock trailing stop**: once the peak mid since entry reaches 50%
   above entry (`SPY_PROFIT_LOCK_ARM_PCT`), armed; a pullback of 15% off the
   peak (`SPY_PROFIT_LOCK_TRAIL_PCT`, not off entry) closes immediately.
@@ -183,3 +183,6 @@ escalating-discount cost before the first order and skips
   (same-strike lots are indistinguishable to the broker). Not yet exercised
   live — paper's next two-slot day is the first real test of the
   concurrency/collision/risk-limit logic together.
+- **2026-12-03: stop-loss tightened from 50% to 35%** (`SPY_STOP_LOSS_PCT`),
+  paper and live, user's call. Profit-lock unchanged (arm +50%, 15% trail).
+  Not backtested.

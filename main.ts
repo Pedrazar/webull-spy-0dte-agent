@@ -9,7 +9,7 @@
  *     same-day-expiring CALL whose strike is nearest to
  *     (price - SPY_STRIKE_OFFSET), i.e. ~$1 in the money.
  *   - Watch it every POLL_MS. Close it if its mid price falls to
- *     (1 - SPY_STOP_LOSS_PCT) x the entry price (50% loss), on a profit-lock
+ *     (1 - SPY_STOP_LOSS_PCT) x the entry price (35% loss), on a profit-lock
  *     trailing-stop pullback once armed, or at EXIT_BEFORE_CLOSE_MIN minutes
  *     before the close, whichever comes first. At most one entry per slot
  *     per day.
@@ -54,7 +54,7 @@ import { supervisorPause } from "./supervisorControl";
 const SYMBOL = "SPY";
 const CONTRACTS = parseInt(process.env.SPY_CONTRACTS ?? "1", 10);
 const STRIKE_OFFSET = parseFloat(process.env.SPY_STRIKE_OFFSET ?? "1");
-const STOP_LOSS_PCT = parseFloat(process.env.SPY_STOP_LOSS_PCT ?? "0.50");
+const STOP_LOSS_PCT = parseFloat(process.env.SPY_STOP_LOSS_PCT ?? "0.35");
 const POLL_MS = parseInt(process.env.SPY_POLL_MS ?? "15000", 10);
 // Profit-lock trailing stop — added 2026-10-21, after a real live trade
 // peaked at +$402 unrealized (mid $6.39) then gave back to +$269 by the
@@ -63,7 +63,7 @@ const POLL_MS = parseInt(process.env.SPY_POLL_MS ?? "15000", 10);
 // SPY_PROFIT_LOCK_ARM_PCT above entry, it's "armed"; from then on, a pull
 // back of SPY_PROFIT_LOCK_TRAIL_PCT off the peak (not off entry) exits
 // immediately, same escalating-discount sell as the stop-loss. Before
-// arming, behavior is unchanged (just the 50% stop + EOD).
+// arming, behavior is unchanged (just the stop-loss + EOD).
 const PROFIT_LOCK_ARM_PCT = parseFloat(process.env.SPY_PROFIT_LOCK_ARM_PCT ?? "0.50");
 const PROFIT_LOCK_TRAIL_PCT = parseFloat(process.env.SPY_PROFIT_LOCK_TRAIL_PCT ?? "0.15");
 
