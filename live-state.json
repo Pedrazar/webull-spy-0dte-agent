@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "slots": {
     "morning": {
       "entered": true,
-      "optionSymbol": "SPY261204C00729000",
-      "strike": 729,
+      "optionSymbol": "SPY261207C00723000",
+      "strike": 723,
       "contracts": 1,
-      "entryPrice": 2.94,
-      "exitPrice": 1.82,
+      "entryPrice": 2.31,
+      "exitPrice": 1.45,
       "exitReason": "stop_loss",
-      "realizedPnl": -112
+      "realizedPnl": -86
     }
   }
 }
