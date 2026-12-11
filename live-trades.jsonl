@@ -63,3 +63,4 @@
 {"ts":"2026-12-08T15:41:18.228Z","event":"exit_filled","slot":"morning","optionSymbol":"SPY261208C00721000","reason":"stop_loss","contracts":1,"entryPrice":2.64,"exitPrice":1.62,"realizedPnl":-102,"pctReturn":-38.64,"rangeSince":"2026-12-08T15:30:24.488Z","lowMid":1.64,"highMid":2.69}
 {"ts":"2026-12-09T15:30:18.588Z","event":"skipped","slot":"morning","reason":"insufficient_buying_power","detail":"need up to $447 (1x SPY261209C00724000, worst case 50% over ask $2.98), have $289.13 option buying power"}
 {"ts":"2026-12-10T15:30:21.327Z","event":"skipped","slot":"morning","reason":"insufficient_buying_power","detail":"need up to $436.5 (1x SPY261210C00714000, worst case 50% over ask $2.91), have $134.9 option buying power"}
+{"ts":"2026-12-11T15:30:21.881Z","event":"skipped","slot":"morning","reason":"insufficient_buying_power","detail":"need up to $277.5 (1x SPY261211C00707000, worst case 50% over ask $1.85), have $195.46 option buying power"}
