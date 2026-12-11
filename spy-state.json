@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "slots": {
     "morning": {
       "entered": true,
-      "optionSymbol": "SPY261210C00714000",
-      "strike": 714,
+      "optionSymbol": "SPY261211C00707000",
+      "strike": 707,
       "contracts": 1,
-      "entryPrice": 3.02,
-      "exitPrice": 1.97,
-      "exitReason": "stop_loss",
-      "realizedPnl": -105
+      "entryPrice": 1.85,
+      "exitPrice": 2.5,
+      "exitReason": "profit_lock",
+      "realizedPnl": 65
     },
     "midday": {
       "entered": true,
-      "optionSymbol": "SPY261210C00708000",
-      "strike": 708,
+      "optionSymbol": "SPY261211C00711000",
+      "strike": 711,
       "contracts": 1,
-      "entryPrice": 3.26,
-      "exitPrice": 2.62,
+      "entryPrice": 0.81,
+      "exitPrice": 0.52,
       "exitReason": "stop_loss",
-      "realizedPnl": -64
+      "realizedPnl": -29
     }
   }
 }
