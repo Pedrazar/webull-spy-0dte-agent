@@ -7,7 +7,7 @@
  *
  *   - At its entry time, read SPY's price and buy SPY_CONTRACTS of the
  *     same-day-expiring CALL whose strike is nearest to
- *     (price - SPY_STRIKE_OFFSET), i.e. ~$1 in the money.
+ *     (price - SPY_STRIKE_OFFSET), i.e. ~$2 out of the money (offset -2).
  *   - Watch it every POLL_MS. Close it if its mid price falls to
  *     (1 - SPY_STOP_LOSS_PCT) x the entry price (35% loss), on a profit-lock
  *     trailing-stop pullback once armed, or at EXIT_BEFORE_CLOSE_MIN minutes
@@ -53,7 +53,7 @@ import { supervisorPause } from "./supervisorControl";
 
 const SYMBOL = "SPY";
 const CONTRACTS = parseInt(process.env.SPY_CONTRACTS ?? "1", 10);
-const STRIKE_OFFSET = parseFloat(process.env.SPY_STRIKE_OFFSET ?? "1");
+const STRIKE_OFFSET = parseFloat(process.env.SPY_STRIKE_OFFSET ?? "-2");
 const STOP_LOSS_PCT = parseFloat(process.env.SPY_STOP_LOSS_PCT ?? "0.35");
 const POLL_MS = parseInt(process.env.SPY_POLL_MS ?? "15000", 10);
 // Profit-lock trailing stop — added 2026-10-21, after a real live trade

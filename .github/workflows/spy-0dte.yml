@@ -44,7 +44,7 @@ jobs:
           WEBULL_SANDBOX_ACCOUNT_ID: ${{ secrets.WEBULL_SANDBOX_ACCOUNT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # read-only use: webull-supervisor control.json (pause switch)
           SPY_CONTRACTS: "1"
-          SPY_STRIKE_OFFSET: "1"
+          SPY_STRIKE_OFFSET: "-2"
           SPY_STOP_LOSS_PCT: "0.35"
           # 2026-11-09: paper opts into the second (12:30pm ET) entry slot;
           # live stays morning-only for now (see spy-0dte-live.yml). The

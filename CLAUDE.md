@@ -15,7 +15,7 @@ order code.
   12:30pm ET (deadline 1:00pm). Paper runs both (`SPY_SLOTS=morning,midday`
   in `spy-0dte.yml`); live is pinned to `morning` only for now
   (`spy-0dte-live.yml`). Each slot buys `SPY_CONTRACTS` (1) of the **CALL
-  expiring today** nearest `price - SPY_STRIKE_OFFSET` ($1 ITM). LIMIT,
+  expiring today** nearest `price - SPY_STRIKE_OFFSET` (offset -2 = $2 OTM since 2026-12-11; was $1 ITM). LIMIT,
   repriced up from the ask via `escalatingDiscount()` (3/6/12/24/48%, capped
   50%), up to 5 attempts, 10s settle wait each. No entry after its deadline
   — that slot is skipped rather than entering late.
@@ -189,3 +189,6 @@ escalating-discount cost before the first order and skips
 - **2026-12-04: `exit_filled` now records `lowMid`/`highMid`/`rangeSince`**
   (mid extremes seen by the monitor loop), data only, so stop levels can be
   tested on our own trades.
+- **2026-12-11: strike moved from $1 ITM to $2 OTM** (`SPY_STRIKE_OFFSET=-2`),
+  paper and live, user's call. Stop (35%) and profit-lock unchanged.
+  Not backtested; trades before and after are not comparable.
